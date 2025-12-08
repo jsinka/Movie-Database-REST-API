@@ -1,12 +1,13 @@
-package service;
+package com.kmdb.movies_api.service;
 
-import entities.Genre;
+import com.kmdb.movies_api.entities.Genre;
+import com.kmdb.movies_api.entities.Movie;
+import com.kmdb.movies_api.repositories.MovieRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
-import repositories.GenreRepository;
+import com.kmdb.movies_api.repositories.GenreRepository;
 
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.List;
 
 @Service
@@ -14,6 +15,8 @@ public class GenreService {
 
     @Autowired
     private GenreRepository genreRepository;
+    @Autowired
+    private MovieRepository movieRepository;
 
     // Insert CRUD-methods here...
 
@@ -32,10 +35,7 @@ public class GenreService {
      * @return - A list of all Genre entities. Empty list, if no genres exist.
      */
     public List<Genre> getAllGenres() {
-        //return genres;
-        List<Genre> genres = new ArrayList<>();
-        genreRepository.findAll().forEach(genres::add);
-        return genres;
+        return genreRepository.findAll();
     }
 
     // Method for retrieving a specific genre by ID
@@ -48,15 +48,17 @@ public class GenreService {
         return genreRepository.findById(id).orElseThrow();
     }
 
-//    // Method for retrieving all movies in a specific genre
-//    /**
-//     * Retrieves all Movie entities associated with a specific Genre ID
-//     * via a many-to-many relationship.
-//     * @param genreId The ID of the Genre to search for.
-//     * @return A List of Movie entities belonging to that Genre.
-//     * @throws ResourceNotFoundException if the Genre ID does not exist.
-//     */
-//    ...
+    // Method for retrieving all movies in a specific genre
+    /**
+     * Retrieves all Movie entities associated with a specific Genre ID
+     * via a many-to-many relationship.
+     * @param genreId The ID of the Genre to search for.
+     * @return A List of Movie entities belonging to that Genre.
+     * @throws ResourceNotFoundException if the Genre ID does not exist.
+     */
+    public List<Movie> getMoviesByGenreId(long id) {
+        return movieRepository.findByGenres_Id(id);
+    }
 
     // Method for modifying an existing genre's name
     /**
@@ -67,7 +69,9 @@ public class GenreService {
      * @throws ResourceNotFoundException, if no Genre with given ID exists
      */
     public void updateGenre(Genre genre, long id) {
-        genreRepository.save(genre);
+        Genre oldGenre = genreRepository.findById(id).orElseThrow();
+        oldGenre.setName(genre.getName());
+        genreRepository.save(oldGenre);
     }
 
     // Method for removing a genre from database
