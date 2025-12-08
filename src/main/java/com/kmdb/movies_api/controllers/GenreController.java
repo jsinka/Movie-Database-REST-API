@@ -7,6 +7,7 @@ import service.GenreService;
 
 import java.util.Arrays;
 import java.util.List;
+import java.util.Optional;
 
 @RestController
 public class GenreController {
@@ -24,17 +25,17 @@ public class GenreController {
         return genreService.getGenreById(id);
     }
 
-    @RequestMapping(method= RequestMethod.POST, value="/topics")
+    @RequestMapping(method=RequestMethod.POST, value="/topics")
     public void addGenre(@RequestBody Genre genre) {
         genreService.addGenre(genre);
     }
 
-    @RequestMapping(method= RequestMethod.PUT, value="/topics/{id}")
+    @RequestMapping(method=RequestMethod.PUT, value="/topics/{id}")
     public void updateGenre(@RequestBody Genre genre,  @PathVariable long id) {
         genreService.updateGenre(genre, id);
     }
 
-    @RequestMapping(method= RequestMethod.DELETE, value="/genres/{id}")
+    @RequestMapping(method=RequestMethod.DELETE, value="/genres/{id}")
     public void deleteGenre(@PathVariable long id) {
         genreService.deleteGenre(id);
     }

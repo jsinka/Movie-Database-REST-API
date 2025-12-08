@@ -7,9 +7,9 @@ import java.util.Set;
 
 @Entity
 public class Genre {
+
     // Next variable is defined as primary key
     @Id
-
     // Determines how primary key is generated. "Identity" says, that database generates it automatically.
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;

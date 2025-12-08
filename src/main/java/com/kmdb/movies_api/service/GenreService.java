@@ -1,25 +1,19 @@
 package service;
 
 import entities.Genre;
-import entities.Movie;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import repositories.GenreRepository;
-import repositories.MovieRepository;
 
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
-import java.util.Optional;
 
 @Service
 public class GenreService {
 
-    private List<Genre> genres = new ArrayList<>(Arrays.asList(
-            new Genre(1L, "First"),
-            new Genre(2L, "Second"),
-            new Genre(3L, "Third")
-    ));
+    @Autowired
+    private GenreRepository genreRepository;
 
     // Insert CRUD-methods here...
 
@@ -29,7 +23,7 @@ public class GenreService {
      * @return - The saved Movie entity (with generated ID).
      */
     public void addGenre(Genre genre) {
-        genres.add(genre);
+        genreRepository.save(genre);
     }
 
     // Method for retrieving all genres
@@ -38,6 +32,9 @@ public class GenreService {
      * @return - A list of all Genre entities. Empty list, if no genres exist.
      */
     public List<Genre> getAllGenres() {
+        //return genres;
+        List<Genre> genres = new ArrayList<>();
+        genreRepository.findAll().forEach(genres::add);
         return genres;
     }
 
@@ -48,7 +45,7 @@ public class GenreService {
      * @return - A genre that has parameter's ID or an empty Optional
      */
     public Genre getGenreById(long id) {
-        return genres.stream().filter(g -> g.getId().equals(id)).findFirst().get();
+        return genreRepository.findById(id).orElseThrow();
     }
 
 //    // Method for retrieving all movies in a specific genre
@@ -70,8 +67,7 @@ public class GenreService {
      * @throws ResourceNotFoundException, if no Genre with given ID exists
      */
     public void updateGenre(Genre genre, long id) {
-        Genre updatableGenre = genres.stream().filter(g -> g.getId().equals(id)).findFirst().get();
-        genres.set((int) id, updatableGenre);
+        genreRepository.save(genre);
     }
 
     // Method for removing a genre from database
@@ -81,6 +77,6 @@ public class GenreService {
      * @throws ResourceNotFoundException - if no genre with given ID exists
      */
     public void deleteGenre(long id) {
-        genres.removeIf(g -> g.getId().equals(id));
+        genreRepository.delete(genreRepository.findById(id).get());
     }
 }
