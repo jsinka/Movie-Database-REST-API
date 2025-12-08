@@ -1,4 +1,4 @@
-package entities;
+package com.kmdb.movies_api.entities;
 
 import jakarta.persistence.*;
 
@@ -22,17 +22,16 @@ public class Genre {
     @ManyToMany(mappedBy = "genres")
     Set<Movie> movies = new HashSet<Movie>();
 
-    public Genre(Long id, String name) {
-        this.id = id;
+    public Genre(String name) {
         this.name = name;
+    }
+
+    public Genre() {
+
     }
 
     public Long getId() {
         return id;
-    }
-
-    public void setId(Long id) {
-        this.id = id;
     }
 
     public String getName() {
