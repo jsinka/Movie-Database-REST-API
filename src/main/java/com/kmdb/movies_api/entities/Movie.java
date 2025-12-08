@@ -1,4 +1,4 @@
-package entities;
+package com.kmdb.movies_api.entities;
 
 import jakarta.persistence.*;
 
@@ -52,6 +52,14 @@ public class Movie {
         this.duration = duration;
     }
 
+    public Movie() {
+
+    }
+
+    public Long getId() {
+        return id;
+    }
+
     public String getTitle() {
         return title;
     }
@@ -74,5 +82,21 @@ public class Movie {
 
     public void setDuration(Integer duration) {
         this.duration = duration;
+    }
+
+    public Set<Actor> getActors() {
+        return actors;
+    }
+
+    public void setActors(Set<Actor> actors) {
+        this.actors = actors;
+    }
+
+    public Set<Genre> getGenres() {
+        return genres;
+    }
+
+    public void setGenres(Set<Genre> genres) {
+        this.genres = genres;
     }
 }
