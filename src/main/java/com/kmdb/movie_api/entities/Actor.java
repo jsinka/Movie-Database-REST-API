@@ -1,14 +1,11 @@
-package com.kmdb.movies_api.entities;
+package com.kmdb.movie_api.entities;
 
-import com.fasterxml.jackson.annotation.JsonBackReference;
 import com.fasterxml.jackson.annotation.JsonFormat;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
-import com.kmdb.movies_api.util.LocalDateConverter;
-import com.kmdb.movies_api.validation.OnCreate;
+import com.kmdb.movie_api.util.LocalDateConverter;
+import com.kmdb.movie_api.validation.OnCreate;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.*;
-import org.hibernate.type.descriptor.java.LocalDateJavaType;
-import org.springframework.data.jpa.convert.threeten.Jsr310JpaConverters;
 
 import java.time.LocalDate;
 import java.util.HashSet;
