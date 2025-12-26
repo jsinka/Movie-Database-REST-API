@@ -82,9 +82,6 @@ public class Actor {
         if (!this.movies.contains(movie)) {
             this.movies.add(movie);
         }
-//        if (!movie.getActors().contains(this)) {
-//            movie.getActors().add(this);
-//        }
         if (movie.getActors() != null && !movie.getActors().contains(this)) {
             movie.getActors().add(this);
         }
