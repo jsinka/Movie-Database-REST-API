@@ -1,19 +1,18 @@
-package com.kmdb.movies_api.service;
+package com.kmdb.movie_api.service;
 
-import com.kmdb.movies_api.entities.Genre;
-import com.kmdb.movies_api.entities.Movie;
-import com.kmdb.movies_api.exception.ResourceNotFoundException;
-import com.kmdb.movies_api.repositories.MovieRepository;
-import com.kmdb.movies_api.util.PaginationUtils;
+import com.kmdb.movie_api.entities.Genre;
+import com.kmdb.movie_api.entities.Movie;
+import com.kmdb.movie_api.exception.ResourceNotFoundException;
+import com.kmdb.movie_api.repositories.MovieRepository;
+import com.kmdb.movie_api.util.PaginationUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
-import com.kmdb.movies_api.repositories.GenreRepository;
+import com.kmdb.movie_api.repositories.GenreRepository;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.HashSet;
-import java.util.List;
 import java.util.Optional;
 import java.util.Set;
 
