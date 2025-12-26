@@ -1,12 +1,10 @@
-package com.kmdb.movies_api.controllers;
+package com.kmdb.movie_api.controllers;
 
-import com.kmdb.movies_api.entities.Actor;
-import com.kmdb.movies_api.repositories.ActorRepository;
-import com.kmdb.movies_api.service.ActorService;
-import com.kmdb.movies_api.service.MovieService;
-import com.kmdb.movies_api.validation.OnCreate;
-import com.kmdb.movies_api.validation.OnUpdate;
-import jakarta.validation.Valid;
+import com.kmdb.movie_api.entities.Actor;
+import com.kmdb.movie_api.service.ActorService;
+import com.kmdb.movie_api.service.MovieService;
+import com.kmdb.movie_api.validation.OnCreate;
+import com.kmdb.movie_api.validation.OnUpdate;
 import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotNull;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -17,16 +15,12 @@ import org.springframework.http.HttpStatus;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
-import java.util.List;
-
 @RestController
 @Validated
 public class ActorController {
 
     @Autowired
     private ActorService actorService;
-    @Autowired
-    private MovieService movieService;
 
     // Retrieve all entities, or if name is present, retrieve by name
     @RequestMapping("/api/actors")
