@@ -1,9 +1,7 @@
-package com.kmdb.movies_api.entities;
+package com.kmdb.movie_api.entities;
 
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
-import com.fasterxml.jackson.annotation.JsonManagedReference;
-import com.kmdb.movies_api.validation.OnCreate;
-import com.kmdb.movies_api.validation.OnUpdate;
+import com.kmdb.movie_api.validation.OnCreate;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.*;
 
