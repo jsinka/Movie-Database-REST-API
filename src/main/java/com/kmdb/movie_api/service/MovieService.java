@@ -1,24 +1,20 @@
-package com.kmdb.movies_api.service;
+package com.kmdb.movie_api.service;
 
-import com.kmdb.movies_api.entities.Actor;
-import com.kmdb.movies_api.entities.Genre;
-import com.kmdb.movies_api.entities.Movie;
-import com.kmdb.movies_api.exception.PaginationException;
-import com.kmdb.movies_api.repositories.ActorRepository;
-import com.kmdb.movies_api.repositories.GenreRepository;
-import com.kmdb.movies_api.repositories.MovieRepository;
-import com.kmdb.movies_api.exception.ResourceNotFoundException;
-import com.kmdb.movies_api.util.PaginationUtils;
-import jakarta.validation.Valid;
+import com.kmdb.movie_api.entities.Actor;
+import com.kmdb.movie_api.entities.Genre;
+import com.kmdb.movie_api.entities.Movie;
+import com.kmdb.movie_api.repositories.ActorRepository;
+import com.kmdb.movie_api.repositories.GenreRepository;
+import com.kmdb.movie_api.repositories.MovieRepository;
+import com.kmdb.movie_api.exception.ResourceNotFoundException;
+import com.kmdb.movie_api.util.PaginationUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
-import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.*;
-import java.util.function.Consumer;
 
 @Service
 @Transactional
