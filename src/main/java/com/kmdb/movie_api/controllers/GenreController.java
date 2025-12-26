@@ -1,9 +1,8 @@
-package com.kmdb.movies_api.controllers;
+package com.kmdb.movie_api.controllers;
 
-import com.kmdb.movies_api.entities.Genre;
-import com.kmdb.movies_api.validation.OnCreate;
-import com.kmdb.movies_api.validation.OnUpdate;
-import jakarta.validation.Valid;
+import com.kmdb.movie_api.entities.Genre;
+import com.kmdb.movie_api.validation.OnCreate;
+import com.kmdb.movie_api.validation.OnUpdate;
 import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotNull;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -13,9 +12,7 @@ import org.springframework.data.web.PageableDefault;
 import org.springframework.http.HttpStatus;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
-import com.kmdb.movies_api.service.GenreService;
-
-import java.util.List;
+import com.kmdb.movie_api.service.GenreService;
 
 @RestController
 @Validated
