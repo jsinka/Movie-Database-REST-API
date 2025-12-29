@@ -2,7 +2,6 @@ package com.kmdb.movie_api.controllers;
 
 import com.kmdb.movie_api.entities.Actor;
 import com.kmdb.movie_api.service.ActorService;
-import com.kmdb.movie_api.service.MovieService;
 import com.kmdb.movie_api.validation.OnCreate;
 import com.kmdb.movie_api.validation.OnUpdate;
 import jakarta.validation.constraints.Min;
