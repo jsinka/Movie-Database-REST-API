@@ -1,5 +1,6 @@
 package com.kmdb.movie_api.controllers;
 
+import com.kmdb.movie_api.dto.MovieDTO;
 import com.kmdb.movie_api.entities.Actor;
 import com.kmdb.movie_api.entities.Movie;
 import com.kmdb.movie_api.service.ActorService;
@@ -28,7 +29,7 @@ public class MovieController {
 
     // Retrieve all entities
     @RequestMapping("/api/movies")
-    public Page<Movie> getAllMoviesOrSearch(
+    public Page<?> getAllMoviesOrSearch(
             // Use @RequestParam for query parameters (?genre=1, ?actor=1, ?year=2000)
             // Set required=false to make the parameter optional
             @RequestParam(name = "genre", required = false) Long genreId,
@@ -56,7 +57,7 @@ public class MovieController {
 
     // Retrieve a specific entity by ID
     @RequestMapping("api/movies/{id}")
-    public Movie getMovieById(
+    public MovieDTO getMovieById(
             @NotNull(message="Movie ID must be present")
             @Min(value=1, message="Movie ID must be a positive number")
             @PathVariable long id) {
