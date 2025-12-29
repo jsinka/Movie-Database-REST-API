@@ -55,7 +55,6 @@ public class ActorService {
         return searchableActorList;
     }
 
-    // TODO: Kas siin ka rakendada DTOd?
     // Retrieve specific actor by their ID
     public ActorDTO getActorById(long id) {
         Optional<ActorDTO> searchableActor = actorRepository.findByIdProjected(id);
