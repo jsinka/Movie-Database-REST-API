@@ -1,5 +1,6 @@
 package com.kmdb.movie_api.service;
 
+import com.kmdb.movie_api.dto.GenreDTO;
 import com.kmdb.movie_api.entities.Genre;
 import com.kmdb.movie_api.entities.Movie;
 import com.kmdb.movie_api.exception.ResourceNotFoundException;
@@ -50,21 +51,21 @@ public class GenreService {
     }
 
     // Method for retrieving all genres
-    public Page<Genre> getAllGenres(Pageable pageable) {
+    public Page<GenreDTO> getAllGenres(Pageable pageable) {
 
         long totalEntries = genreRepository.count();
         PaginationUtils.validate(pageable,  totalEntries);
 
-        Page<Genre> searchableGenreList = genreRepository.findAll(pageable);
+        Page<GenreDTO> searchableGenreList = genreRepository.findAllProjected(pageable);
         if (searchableGenreList.isEmpty()) {
             throw new ResourceNotFoundException("There are no genres in database.");
         }
-        return genreRepository.findAll(pageable);
+        return searchableGenreList;
     }
 
     // Method for retrieving a specific genre by ID
-    public Genre getGenreById(long genreId) {
-        Optional<Genre> searchableGenre = genreRepository.findById(genreId);
+    public GenreDTO getGenreById(long genreId) {
+        Optional<GenreDTO> searchableGenre = genreRepository.findByIdProjected(genreId);
         return searchableGenre.orElseThrow(() -> new ResourceNotFoundException("Genre with id " + genreId + " not found."));
     }
 
