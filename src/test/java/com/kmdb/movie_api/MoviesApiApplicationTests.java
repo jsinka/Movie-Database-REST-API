@@ -1,4 +1,4 @@
-package com.kmdb.movies_api;
+package com.kmdb.movie_api;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
