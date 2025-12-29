@@ -1,5 +1,6 @@
 package com.kmdb.movie_api.service;
 
+import com.kmdb.movie_api.dto.ActorDTO;
 import com.kmdb.movie_api.entities.Actor;
 import com.kmdb.movie_api.entities.Movie;
 import com.kmdb.movie_api.exception.ResourceNotFoundException;
@@ -42,26 +43,27 @@ public class ActorService {
     }
 
     // Retrieve all actors
-    public Page<Actor> getAllActors(Pageable pageable) {
+    public Page<ActorDTO> getAllActors(Pageable pageable) {
 
         long totalEntries = actorRepository.count();
         PaginationUtils.validate(pageable,  totalEntries);
 
-        Page<Actor> searchableActorList = actorRepository.findAll(pageable);
+        Page<ActorDTO> searchableActorList = actorRepository.findAllProjected(pageable);
         if (searchableActorList.isEmpty()) {
             throw new ResourceNotFoundException("There are no actors in database.");
         }
         return searchableActorList;
     }
 
+    // TODO: Kas siin ka rakendada DTOd?
     // Retrieve specific actor by their ID
-    public Actor getActorById(long id) {
-        Optional<Actor> searchableActor = actorRepository.findById(id);
+    public ActorDTO getActorById(long id) {
+        Optional<ActorDTO> searchableActor = actorRepository.findByIdProjected(id);
         return searchableActor.orElseThrow(() -> new ResourceNotFoundException("Actor with id " + id + " not found."));
     }
 
     // Filter actors by name
-    public Page<Actor> getActorByName(String name, Pageable pageable) {
+    public Page<ActorDTO> getActorByName(String name, Pageable pageable) {
 
         if (name == null || name.trim().isEmpty()) {
             throw new IllegalArgumentException("Name search term cannot be empty");
@@ -70,7 +72,7 @@ public class ActorService {
         long totalEntries = actorRepository.countByNameContainingIgnoreCase(name);
         PaginationUtils.validate(pageable,  totalEntries);
 
-        Page<Actor> searchableActorList = actorRepository.findByNameContainingIgnoreCase(name, pageable);
+        Page<ActorDTO> searchableActorList = actorRepository.findByNameContainingIgnoreCaseProjected(name, pageable);
         if (searchableActorList.isEmpty()) {
             throw new ResourceNotFoundException("Actor with name " + name + " not found.");
         }
