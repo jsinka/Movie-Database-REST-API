@@ -1,5 +1,6 @@
 package com.kmdb.movie_api.controllers;
 
+import com.kmdb.movie_api.dto.GenreDTO;
 import com.kmdb.movie_api.entities.Genre;
 import com.kmdb.movie_api.validation.OnCreate;
 import com.kmdb.movie_api.validation.OnUpdate;
@@ -23,14 +24,14 @@ public class GenreController {
 
     // Retrieve all entities
     @RequestMapping("/api/genres")
-    public Page<Genre> getAllGenres(
+    public Page<GenreDTO> getAllGenres(
             @PageableDefault(size = 10, sort = "id") Pageable pageable) {
         return genreService.getAllGenres(pageable);
     }
 
     // Retrieve a specific entity by ID
     @RequestMapping("/api/genres/{id}")
-    public Genre getGenreById(
+    public GenreDTO getGenreById(
             @NotNull(message="Genre ID must be present")
             @Min(value=1, message="Genre ID must be a positive number")
             @PathVariable long id) {
