@@ -1,5 +1,6 @@
 package com.kmdb.movie_api.service;
 
+import com.kmdb.movie_api.dto.MovieDTO;
 import com.kmdb.movie_api.entities.Actor;
 import com.kmdb.movie_api.entities.Genre;
 import com.kmdb.movie_api.entities.Movie;
@@ -82,27 +83,33 @@ public class MovieService {
     }
 
     // Method for retrieving all movies
-    public Page<Movie> getAllMovies(Pageable pageable) {
+    public Page<MovieDTO> getAllMovies(Pageable pageable) {
 
         long totalEntries = movieRepository.count();
 
-        PaginationUtils.validate(pageable,  totalEntries);
+        PaginationUtils.validate(pageable, totalEntries);
 
         Page<Movie> searchedMovieList = movieRepository.findAll(pageable);
         if (searchedMovieList.isEmpty()) {
             throw new ResourceNotFoundException("There are no movies in database.");
         }
-        return searchedMovieList;
+
+        // Convert Page<Movie> to Page<MovieDTO>
+        return searchedMovieList.map(movie -> new MovieDTO(
+                movie.getId(),
+                movie.getTitle(),
+                movie.getReleaseYear()
+        ));
     }
 
     // Method for retrieving movie by ID
-    public Movie getMovieById(long id) {
-        Optional<Movie> searchedMovie = movieRepository.findById(id);
+    public MovieDTO getMovieById(long id) {
+        Optional<MovieDTO> searchedMovie = movieRepository.findByIdProjected(id);
         return searchedMovie.orElseThrow(() -> new ResourceNotFoundException("Movie with id " + id + " not found."));
     }
 
     // Method for retrieving movie by title
-    public Page<Movie> getMovieByTitle(String title, Pageable pageable) {
+    public Page<MovieDTO> getMovieByTitle(String title, Pageable pageable) {
 
         if (title == null || title.trim().isEmpty()) {
             throw new IllegalArgumentException("Title search term cannot be empty");
@@ -111,7 +118,7 @@ public class MovieService {
         long totalEntries = movieRepository.countByTitleContainingIgnoreCase(title);
         PaginationUtils.validate(pageable,  totalEntries);
 
-        Page<Movie> searchedMovieList = movieRepository.findByTitleContainingIgnoreCase(title, pageable);
+        Page<MovieDTO> searchedMovieList = movieRepository.findByTitleContainingIgnoreCaseProjected(title, pageable);
         if (searchedMovieList.isEmpty()) {
             throw new ResourceNotFoundException("No movie exists with title \"" + title + "\".");
         }
@@ -135,7 +142,7 @@ public class MovieService {
     }
 
     // Method for filtering movies by release year
-    public Page<Movie> getMoviesByReleaseYear(Integer releaseYear, Pageable pageable) {
+    public Page<MovieDTO> getMoviesByReleaseYear(Integer releaseYear, Pageable pageable) {
 
         long totalEntries = movieRepository.countByReleaseYear(releaseYear);
         PaginationUtils.validate(pageable,  totalEntries);
@@ -143,7 +150,7 @@ public class MovieService {
         if (releaseYear <= 0) {
             throw new IllegalArgumentException("Movie's release year must be greater than zero");
         }
-        Page<Movie> searchedMovieList = movieRepository.findByReleaseYear(releaseYear, pageable);
+        Page<MovieDTO> searchedMovieList = movieRepository.findByReleaseYearProjected(releaseYear, pageable);
         if (searchedMovieList.isEmpty()) {
             throw new ResourceNotFoundException("There is no movie in database with release year of " + releaseYear + ".");
         }
