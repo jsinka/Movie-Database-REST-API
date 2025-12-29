@@ -1,5 +1,6 @@
 package com.kmdb.movie_api.controllers;
 
+import com.kmdb.movie_api.dto.ActorDTO;
 import com.kmdb.movie_api.entities.Actor;
 import com.kmdb.movie_api.service.ActorService;
 import com.kmdb.movie_api.validation.OnCreate;
@@ -23,7 +24,7 @@ public class ActorController {
 
     // Retrieve all entities, or if name is present, retrieve by name
     @RequestMapping("/api/actors")
-    public Page<Actor> getAllActorsOrSearch(
+    public Page<ActorDTO> getAllActorsOrSearch(
             @RequestParam(required = false) String name,
             // Add Pageable parameter. @PageableDefault provides fallbacks if params are missing.
             @PageableDefault(size = 10, sort = "id") Pageable pageable) {
@@ -36,7 +37,7 @@ public class ActorController {
 
     // Retrieve a specific entity by ID
     @RequestMapping("/api/actors/{id}")
-    public Actor getActorById(
+    public ActorDTO getActorById(
             @NotNull(message="Actor ID must be present")
             @Min(value=1, message="Actor ID must be a positive number")
             @PathVariable long id) {
